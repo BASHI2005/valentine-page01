@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+
+<style>
+#hearts-container {
+    position: fixed;       /* stay behind everything */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;  /* clicks go through */
+    overflow: hidden;
+    z-index: 0;            /* behind card */
+}
+
+
+.heart {
+    position: absolute;
+    font-size: 16px;
+    color: #ff4d6d;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+}
+
+/* Floating animation */
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    50% { transform: translateY(-150px) scale(1.2); opacity: 1; }
+    100% { transform: translateY(-300px) scale(1); opacity: 0; }
+}
+
+
+
+/* Heart background animation */
+.heart-bg {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: transparent;
+    font-size: 18px;
+    color: #ff4d6d;
+    z-index: 0;  /* behind card */
+    animation: blink 2s infinite alternate, floatUp 4s linear infinite;
+}
+
+/* Random position for hearts */
+.heart-bg:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+.heart-bg:nth-child(2) { left: 30%; top: 50%; animation-delay: 1s; }
+.heart-bg:nth-child(3) { left: 50%; top: 30%; animation-delay: 0.5s; }
+.heart-bg:nth-child(4) { left: 70%; top: 60%; animation-delay: 1.5s; }
+.heart-bg:nth-child(5) { left: 90%; top: 40%; animation-delay: 0.2s; }
+
+.heart-bg::before {
+    content: "💖";  /* heart emoji */
+}
+
+/* Heart blink effect */
+@keyframes blink {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+/* Heart float up effect */
+@keyframes floatUp {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-50px) scale(1.2); }
+}
+
+
+
+
+
+
+
+body {
+    background:#ffe6ee;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+}
+
+
+
+
+.card {
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    width:350px;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+img {
+    width:100%;
+    border-radius:10px;
+}
+
+button {
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#yes {
+    background:#ff4d6d;
+    color:white;
+    margin-right:150px;
+}
+
+#no {
+    position:absolute;
+    background:#ddd;
+    margin-left:170px;
+    
+}
+
+
+
+
+
+.buttons {
+ 
+    margin-top: 15px;
+    display: flex;
+    justify-content: center; /* center buttons horizontally */
+    gap: 15px;               /* distance between buttons */
+    width: 100%;
+
+
+}
+
+}
+</style>
+<script>
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = 12 + Math.random() * 20 + 'px'; // random size
+    heart.style.animationDuration = 3 + Math.random() * 3 + 's'; // random speed
+    heart.innerText = '💖';
+    document.getElementById('hearts-container').appendChild(heart);
+
+    // Remove heart after animation
+    setTimeout(() => {
+        heart.remove();
+    }, parseFloat(heart.style.animationDuration) * 1000);
+}
+
+// Create a heart every 300ms
+setInterval(createHeart, 300);
+
+</script>
+</head>
+
+
+<body>
+<!-- Animated hearts background -->
+<div id="hearts-container"></div>
+
+
+<div class="card">
+<img src="image.jpg.jpg">
+
+<h2>Will you be my Valentine? 💖</h2>
+
+<div class="buttons">
+<button id="yes" onclick="yes()">Yes 💘</button>
+
+<button id="no" onmouseover="moveNo()">No 🙅‍♀️</button>
+<script>
+function yes() {
+    window.location.href = "author.html"; // this opens your second page
+}
+
+</script>
+
+
+</div>
+
+</div>
+
+<script>
+
+const no = document.getElementById("no");
+let moveCount = 0;
+const maxMoves = 1000;
+
+function moveNo() {
+    if(moveCount >= maxMoves) return;
+    moveCount++;
+    no.style.position = "absolute";
+    const margin = 20;
+    let x = margin + Math.random() * (window.innerWidth - no.offsetWidth - 2*margin);
+    let y = margin + Math.random() * (window.innerHeight - no.offsetHeight - 2*margin);
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+}
+
+}
+function moveNo(){
+    no.style.position = "absolute";
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 60);
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+}
+
+function yes(){
+    alert("Yay!!! I love you ❤️");
+}
+
+</script>
+<script>
+const no = document.getElementById("no");
+let moveCount = 0;           // counter
+const maxMoves = 1000;       // maximum moves
+
+function moveNo(){
+    if(moveCount >= maxMoves) return;  // stop moving after 1000 times
+    moveCount++;
+
+    no.style.position = "absolute";
+
+    // Move inside the screen with a margin
+    const margin = 20;
+    let x = margin + Math.random() * (window.innerWidth - no.offsetWidth - 2*margin);
+    let y = margin + Math.random() * (window.innerHeight - no.offsetHeight - 2*margin);
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+}
+
+function yes(){
+    window.location.href = "love.html"; // go to new page
+}
+</script>
+
+
+
+</body>
+</html>
